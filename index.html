@@ -213,34 +213,34 @@
       "use strict";
       const riddles = [
         {
-          title: "Ein Gruß aus der Ferne",
-          question: "Zwischen Brasilien und Argentinien liegt ein Land, das für unsere Überraschung eine Rolle spielt. Findet seine Nationalflagge. Zählt am rechten Rand die weißen und blauen Streifen jeweils getrennt. Zieht die kleinere Anzahl von der größeren ab. Welche Ziffer bleibt übrig?",
+          title: "Ein Spiel mit Farben",
+          question: "Gesucht wird ein Land in Südamerika, das sowohl an Brasilien als auch an Argentinien grenzt. Findet seine Nationalflagge. Zählt am rechten Rand die Streifen jeweils nach Farbe getrennt. Zieht die kleinere Anzahl von der größeren ab. Welche Ziffer bleibt übrig?",
           hint: "Die Hauptstadt des gesuchten Landes heißt Montevideo.",
           answer: "1"
         },
         {
-          title: "Spuren großer Spiele",
-          question: "Unser Reiseziel ist eine Halle in einem Park, der einst die Welt zu einem großen Sportfest einlud. Das weltbekannte Symbol dieses Sportfests besteht aus miteinander verschlungenen Ringen. Wie viele Ringe sind es?",
-          hint: "1972 fanden diese Spiele in München statt. Gesucht ist die Anzahl der Ringe im olympischen Symbol.",
+          title: "Das rätselhafte Symbol",
+          question: "Im Sommer 1972 fand in einer deutschen Stadt ein internationales Ereignis statt, das sich normalerweise alle vier Jahre wiederholt. Sein bis heute gültiges, weltweit bekanntes Symbol besteht aus ineinander verschlungenen geschlossenen Formen. Aus wie vielen dieser Formen besteht es?",
+          hint: "Das Ereignis fand in München statt. Gesucht ist das Symbol der Veranstaltungsreihe, nicht das besondere Logo von 1972.",
           answer: "5"
         },
         {
-          title: "Die Stille vor dem Sturm",
-          question: "Die Plätze füllen sich, die Spannung steigt. Gleich beginnt ein Duell. Doch noch ist kein einziger Treffer gefallen. Addiert die beiden Punktestände auf der Anzeigetafel. Welche Ziffer erhaltet ihr?",
-          hint: "Vor Beginn eines Duells hat noch keine der beiden Seiten einen Punkt erzielt.",
+          title: "Was haben sie gemeinsam?",
+          question: "Erinnert euch an das Land aus dem ersten Rätsel und das Land, in dem das Ereignis des zweiten Rätsels stattfand. Vergleicht ihre beiden Nationalflaggen. Wie viele gemeinsame Farben kommen auf beiden Flaggen als waagerechte Streifen vor? Symbole oder Wappen zählen dabei nicht.",
+          hint: "Vergleicht Uruguay mit Deutschland. Zählt nur Farben, die bei beiden Flaggen als Streifen vorkommen, nicht die Gesamtzahl aller Farben.",
           answer: "0"
         },
         {
-          title: "Ein neues Kapitel",
-          question: "Ich folge auf den Zwölften, doch stehe ganz am Anfang. Wenn Silvester vorüber ist, beginnt mit mir das Zählen von Neuem. In mir wartet die Überraschung. Welche Nummer trage ich im Kalender?",
-          hint: "Gesucht ist die Nummer des ersten Monats im neuen Jahr, nicht der Tag.",
+          title: "Der Gott mit zwei Gesichtern",
+          question: "In der römischen Mythologie gibt es einen Gott, der zugleich nach vorne und nach hinten blickt. Ein Monat unseres heutigen Kalenders trägt seinen Namen. Findet heraus, welcher Gott gemeint ist. Was ist die Nummer im Kalender dieses Monats?",
+          hint: "Der Gott wurde häufig mit zwei Gesichtern dargestellt und galt als Hüter von Türen und Übergängen.",
           answer: "1"
         }
       ];
 
       const $ = id => document.getElementById(id);
       const slots = [...document.querySelectorAll(".code-slot")];
-      const storageKey = "tannenbaum-raetsel-v1";
+      const storageKey = "tannenbaum-raetsel-v2";
       let solved = 0;
       let showConfirmation = false;
       try {
