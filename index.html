@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#122d26">
+  <meta name="description" content="Vier Rätsel, vier Ziffern und ein überraschendes Weihnachtsgeschenk.">
+  <title>Das Geheimnis im Tannenbaum</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --forest: #112b23;
+      --deep: #0a1e19;
+      --panel: #18382e;
+      --cream: #fff3d8;
+      --muted: #c1ccbd;
+      --gold: #f0c775;
+      --gold-dark: #593f12;
+      --red: #d9776f;
+      --line: #ffffff20;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--cream);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 9% 0%, #36543a 0%, transparent 42%),
+                  radial-gradient(ellipse at 100% 100%, #2d4030 0%, transparent 43%), var(--deep);
+      line-height: 1.55;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      inset: 0;
+      opacity: .31;
+      background-image: radial-gradient(circle, #f8e9ba 0 1px, transparent 1.5px),
+                        radial-gradient(circle, #f8e9ba 0 1px, transparent 1.8px),
+                        radial-gradient(circle, #a9bd9a 0 1px, transparent 2px);
+      background-size: 87px 113px, 131px 91px, 153px 173px;
+      background-position: 17px 38px, 61px 17px, 99px 73px;
+      mask-image: radial-gradient(ellipse, transparent 36%, black 97%);
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #fff3d8; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .page { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 34px; }
+    .frame { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.12fr); min-height: 635px; border: 1px solid #d5bd7633; border-radius: 28px; overflow: hidden; box-shadow: 0 25px 90px #0005; }
+    .intro {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      background: radial-gradient(ellipse at 50% 65%, #405736 0%, #284936 43%, #19362b 78%);
+      padding: 41px 38px 28px;
+      text-align: center;
+      border-right: 1px solid #d5bd7633;
+    }
+    .intro::before { content: ""; position: absolute; inset: 15px; border: 1px solid #e8c87d35; border-radius: 18px; pointer-events: none; }
+    .intro-content { position: relative; z-index: 1; }
+    .tiny-star { color: var(--gold); font-size: 26px; line-height: 1; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .tiny-star::before, .tiny-star::after { content: ""; height: 1px; width: 43px; background: #e8c87d66; }
+    h1 { margin: 15px auto 10px; font-family: var(--serif); font-size: clamp(2.2rem,4vw,3.55rem); font-weight: 400; line-height: 1.04; letter-spacing: -.042em; max-width: 410px; text-wrap: balance; }
+    .intro p { color: #e1e3cc; margin: 16px auto 0; max-width: 365px; font-size: 1rem; }
+    .tree-scene { position: relative; height: 300px; margin: 15px auto 0; width: 300px; max-width: 100%; isolation: isolate; }
+    .glow { position: absolute; inset: 20px 4px 0; border-radius: 50%; background: radial-gradient(circle, #e0b86228 0%, transparent 64%); }
+    .floor { position: absolute; bottom: 10px; left: 3%; right: 3%; height: 28px; background: radial-gradient(ellipse, #07180d8a, transparent 72%); }
+    .tree { position: absolute; inset: 0; filter: drop-shadow(0 11px 6px #081e14a0); }
+    .trunk { position: absolute; width: 34px; height: 45px; left: calc(50% - 17px); bottom: 22px; background: linear-gradient(90deg, #6a402b, #b27b43 50%, #513422); clip-path: polygon(8% 0,92% 0,100% 100%,0 100%); }
+    .tier {
+      position: absolute; left: 50%; transform: translateX(-50%); clip-path: polygon(50% 0%, 96% 87%, 100% 94%, 84% 98%, 61% 100%, 38% 100%, 15% 98%, 0 94%, 4% 87%);
+      background: repeating-linear-gradient(3deg, #ffffff08 0 1px, #0000000a 2px 3px, transparent 4px 6px), linear-gradient(114deg, #709561, #2d6549 46%, #164333 76%, #0c3025);
+      box-shadow: inset 0 -12px 26px #0005;
+    }
+    .tier.one { width: 252px; height: 148px; bottom: 48px; }
+    .tier.two { width: 214px; height: 143px; bottom: 93px; }
+    .tier.three { width: 166px; height: 131px; bottom: 138px; }
+    .tier.four { width: 108px; height: 102px; bottom: 179px; }
+    .topper { position: absolute; left: calc(50% - 22px); top: 0px; width: 44px; height: 44px; background: linear-gradient(135deg,#fff1b7,#eab75b 51%,#9c672a); clip-path: polygon(50% 0,64% 33%,100% 38%,74% 63%,81% 100%,50% 80%,19% 100%,26% 63%,0 38%,36% 33%); z-index: 2; }
+    .ball { position: absolute; border-radius: 50%; width: 15px; height: 15px; box-shadow: 1px 3px 4px #071a1380, inset -2px -3px 5px #0004; z-index: 3; background: radial-gradient(circle at 30% 25%, #fff8cc, #dca855 38%, #a06934); }
+    .ball.red { background: radial-gradient(circle at 30% 25%, #ffd2be, #ba5245 38%, #732b2c); }
+    .ball.small { width: 10px; height: 10px; }
+    .spark { position: absolute; font-size: 25px; color: #f3d28b; z-index: 2; opacity: .82; }
+    .lock-art { position: absolute; left: calc(50% - 32px); bottom: 52px; width: 64px; height: 54px; z-index: 4; background: linear-gradient(130deg,#fbd994,#bd8341); border-radius: 9px; box-shadow: 0 8px 15px #07211790, inset 0 0 0 1px #fff3c568; }
+    .lock-art::before { position: absolute; content: ""; width: 35px; height: 39px; border: 7px solid #e8ba6e; border-bottom: 0; border-radius: 24px 24px 0 0; left: 14.5px; top: -31px; box-shadow: inset 0 0 0 1px #7f5a2c; }
+    .lock-art::after { content: ""; position: absolute; left: calc(50% - 8px); top: 17px; width: 16px; height: 24px; background: #765122; clip-path: polygon(50% 0,80% 10%,100% 34%,80% 60%,70% 62%,90% 100%,10% 100%,30% 62%,20% 60%,0 34%,20% 10%); }
+    .intro-caption { position: relative; z-index: 1; color: #f1d89c; font-size: .88rem; font-weight: 500; letter-spacing: .03em; margin: 0 8px 7px; }
+    .game { display: flex; flex-direction: column; position: relative; padding: 39px 41px 30px; background: linear-gradient(155deg,#1d3e32,#132e26 72%); }
+    .game-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
+    .progress-label { color: var(--gold); font-size: .9rem; font-weight: 700; }
+    .reset { color: var(--muted); font-size: .87rem; background: none; border: 0; padding: 8px 0 8px 10px; text-decoration: underline; text-underline-offset: 4px; }
+    .reset:hover { color: var(--cream); }
+    .code-board { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 0 0 32px; }
+    .code-slot { min-width: 0; display: grid; place-items: center; aspect-ratio: 1.2; border-radius: 10px; background: #0d251e; border: 1px solid #ffffff20; color: #8fa297; font-family: var(--serif); font-size: 2rem; font-weight: 600; }
+    .code-slot.current { border-color: var(--gold); background: #263d2d; color: var(--gold); box-shadow: inset 0 0 0 2px #f0c77522; }
+    .code-slot.solved { color: #183b2c; background: var(--gold); border-color: #ffe4ab; box-shadow: 0 5px 16px #071c1466; }
+    .riddle { flex: 1; }
+    .clue-tag { color: var(--gold); margin: 0 0 7px; font-size: .86rem; font-weight: 650; letter-spacing: .065em; text-transform: uppercase; }
+    h2 { font-family: var(--serif); font-size: clamp(2rem, 3.25vw, 2.8rem); margin: 0 0 14px; line-height: 1.08; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+    #riddle-text { font-size: 1.06rem; color: #e1e4d8; line-height: 1.66; margin: 0 0 20px; min-height: 115px; }
+    .answer-form { display: flex; align-items: end; gap: 12px; margin: 13px 0 10px; }
+    .input-group { flex: 1; min-width: 80px; display: flex; flex-direction: column; gap: 6px; }
+    label { color: #dae0d4; font-weight: 600; font-size: .9rem; }
+    input { min-width: 0; width: 100%; border: 1px solid #ffffff40; background: #0d251e; color: var(--cream); height: 58px; border-radius: 10px; text-align: center; font-size: 1.8rem; font-weight: 700; caret-color: var(--gold); }
+    input::placeholder { color: #859b8c; font-weight: 400; }
+    .primary { border: 1px solid #f9d99b; border-radius: 10px; color: #30240e; background: linear-gradient(110deg, #f7d58f, #e7b662); font-weight: 750; padding: 0 20px; min-height: 58px; white-space: normal; box-shadow: 0 5px 14px #0003; transition: background .16s, transform .16s; }
+    .primary:hover { background: #ffe1a3; transform: translateY(-1px); }
+    .primary:active { transform: translateY(1px); }
+    .primary:disabled { opacity: .55; cursor: default; transform: none; }
+    .feedback { font-size: .92rem; color: #edaaa2; min-height: 1.5em; margin: 0; }
+    .hint-button { display: inline-flex; gap: 8px; align-items: center; color: var(--gold); background: transparent; padding: 10px 0; border: 0; font-weight: 650; font-size: .94rem; text-decoration: underline; text-underline-offset: 4px; }
+    .hint { border-left: 2px solid #d7b56e; background: #e4c57f0e; color: #e3dcc7; padding: 12px 14px; margin: 2px 0 0; border-radius: 0 8px 8px 0; font-size: .94rem; }
+    .footer-note { color: var(--muted); font-size: .84rem; margin: 20px 0 0; border-top: 1px solid var(--line); padding-top: 14px; }
+    .success { flex: 1; align-content: center; }
+    .success-mark { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; font-size: 1.8rem; background: #e9c67b20; color: var(--gold); border: 1px solid #e9c67b80; margin-bottom: 20px; }
+    .success p { color: #e0e5d8; font-size: 1.04rem; margin: 0 0 20px; }
+    .success .primary { width: 100%; margin-top: 12px; }
+    .final-code { color: var(--gold); font-family: var(--serif); font-size: 2.6rem; letter-spacing: .12em; font-weight: 700; margin: 8px 0 20px; font-variant-numeric: tabular-nums; }
+    .bottom { text-align: center; font-size: .9rem; color: #d0d5c5; margin-top: 20px; }
+    @media (max-width: 780px) {
+      .page { width: min(560px,calc(100% - 28px)); padding: 18px 0 20px; }
+      .frame { grid-template-columns: 1fr; min-height: 0; border-radius: 22px; }
+      .intro { padding: 24px 27px 19px; border-right: 0; border-bottom: 1px solid #d5bd7633; }
+      .intro::before { inset: 9px; border-radius: 15px; }
+      .intro h1 { font-size: 2.4rem; }
+      .intro p { margin-top: 10px; }
+      .tree-scene { height: 185px; width: 300px; margin-top: 5px; }
+      .tree-scene > * { transform-origin: center bottom; }
+      .tree, .glow, .floor, .spark-wrap { transform: scale(.60); }
+      .tree, .spark-wrap { height: 300px; position: absolute; inset: auto 0 0; }
+      .intro-caption { margin: 0 0 3px; }
+      .game { padding: 24px 24px 25px; }
+      .game-header { margin-bottom: 17px; }
+      .code-board { margin-bottom: 23px; gap: 8px; }
+      .code-slot { aspect-ratio: 1.4; }
+      #riddle-text { min-height: 0; margin-bottom: 18px; }
+      .footer-note { margin-top: 13px; }
+    }
+    @media (max-width: 360px) {
+      .page { width: calc(100% - 16px); }
+      .game { padding: 20px 16px; }
+      .intro { padding: 23px 20px 16px; }
+      .answer-form { gap: 8px; }
+      .primary { padding-inline: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="frame">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-content">
+          <div class="tiny-star" aria-hidden="true">✦</div>
+          <h1 id="page-title">Das Geheimnis im Tannenbaum</h1>
+          <p>In diesem Weihnachtsbaum wartet eine Überraschung auf euch. Löst vier Rätsel, um sein Zahlenschloss zu öffnen.</p>
+        </div>
+        <div class="tree-scene" aria-hidden="true">
+          <div class="glow"></div><div class="floor"></div>
+          <div class="spark-wrap"><span class="spark" style="left:25px;top:56px">✧</span><span class="spark" style="right:22px;top:110px;font-size:19px">✦</span><span class="spark" style="left:15px;top:178px;font-size:16px">✦</span><span class="spark" style="right:52px;top:33px;font-size:15px">✧</span></div>
+          <div class="tree">
+            <div class="trunk"></div><div class="tier one"></div><div class="tier two"></div><div class="tier three"></div><div class="tier four"></div><div class="topper"></div>
+            <div class="ball red" style="top:88px;left:117px"></div><div class="ball small" style="top:73px;left:169px"></div>
+            <div class="ball" style="top:127px;left:83px"></div><div class="ball red" style="top:133px;left:197px"></div>
+            <div class="ball small" style="top:153px;left:125px"></div><div class="ball small red" style="top:182px;left:74px"></div><div class="ball" style="top:175px;left:224px"></div>
+            <div class="ball red" style="top:221px;left:40px"></div><div class="ball small" style="top:230px;left:244px"></div><div class="ball" style="top:218px;left:99px"></div><div class="ball red" style="top:226px;left:201px"></div>
+            <div class="lock-art"></div>
+          </div>
+        </div>
+        <div class="intro-caption">Vier Ziffern. Ein verborgenes Geschenk.</div>
+      </section>
+      <section class="game" aria-label="Weihnachtsrätsel">
+        <div class="game-header">
+          <span class="progress-label" id="progress-label">Rätsel 1 von 4</span>
+          <button type="button" class="reset" id="reset" hidden>Neu starten</button>
+        </div>
+        <div class="code-board" id="code-board" aria-label="Vierstelliger Zahlencode">
+          <div class="code-slot current" aria-label="Ziffer 1: unbekannt">–</div>
+          <div class="code-slot" aria-label="Ziffer 2: unbekannt">–</div>
+          <div class="code-slot" aria-label="Ziffer 3: unbekannt">–</div>
+          <div class="code-slot" aria-label="Ziffer 4: unbekannt">–</div>
+        </div>
+        <div class="riddle" id="riddle">
+          <h2 id="riddle-title" tabindex="-1"></h2>
+          <p id="riddle-text"></p>
+          <form id="answer-form" class="answer-form" novalidate>
+            <div class="input-group">
+              <label for="answer">Eure Ziffer</label>
+              <input id="answer" name="answer" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" placeholder="?" aria-describedby="feedback" enterkeyhint="done">
+            </div>
+            <button type="submit" class="primary">Antwort prüfen</button>
+          </form>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          <button type="button" class="hint-button" id="hint-button" aria-expanded="false" aria-controls="hint"><span aria-hidden="true">✧</span> <span id="hint-label">Tipp anzeigen</span></button>
+          <p class="hint" id="hint" hidden></p>
+        </div>
+        <div class="success" id="success" hidden>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <h2 id="success-title" tabindex="-1">Richtig!</h2>
+          <p id="success-text"></p>
+          <div class="final-code" id="final-code" hidden></div>
+          <button type="button" class="primary" id="next-button">Nächstes Rätsel</button>
+        </div>
+        <p class="footer-note">Jede Lösung ist eine einzelne Ziffer. Ihr könnt jederzeit einen kleinen Tipp bekommen.</p>
+      </section>
+    </div>
+    <div class="bottom">Viel Spaß beim Knobeln und frohe Weihnachten! ✦</div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const riddles = [
+        {
+          title: "Ein Gruß aus der Ferne",
+          question: "Zwischen Brasilien und Argentinien liegt ein Land, das für unsere Überraschung eine Rolle spielt. Findet seine Nationalflagge. Zählt am rechten Rand die weißen und blauen Streifen jeweils getrennt. Zieht die kleinere Anzahl von der größeren ab. Welche Ziffer bleibt übrig?",
+          hint: "Die Hauptstadt des gesuchten Landes heißt Montevideo.",
+          answer: "1"
+        },
+        {
+          title: "Spuren großer Spiele",
+          question: "Unser Reiseziel ist eine Halle in einem Park, der einst die Welt zu einem großen Sportfest einlud. Das weltbekannte Symbol dieses Sportfests besteht aus miteinander verschlungenen Ringen. Wie viele Ringe sind es?",
+          hint: "1972 fanden diese Spiele in München statt. Gesucht ist die Anzahl der Ringe im olympischen Symbol.",
+          answer: "5"
+        },
+        {
+          title: "Die Stille vor dem Sturm",
+          question: "Die Plätze füllen sich, die Spannung steigt. Gleich beginnt ein Duell. Doch noch ist kein einziger Treffer gefallen. Addiert die beiden Punktestände auf der Anzeigetafel. Welche Ziffer erhaltet ihr?",
+          hint: "Vor Beginn eines Duells hat noch keine der beiden Seiten einen Punkt erzielt.",
+          answer: "0"
+        },
+        {
+          title: "Ein neues Kapitel",
+          question: "Ich folge auf den Zwölften, doch stehe ganz am Anfang. Wenn Silvester vorüber ist, beginnt mit mir das Zählen von Neuem. In mir wartet die Überraschung. Welche Nummer trage ich im Kalender?",
+          hint: "Gesucht ist die Nummer des ersten Monats im neuen Jahr, nicht der Tag.",
+          answer: "1"
+        }
+      ];
+
+      const $ = id => document.getElementById(id);
+      const slots = [...document.querySelectorAll(".code-slot")];
+      const storageKey = "tannenbaum-raetsel-v1";
+      let solved = 0;
+      let showConfirmation = false;
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved !== null && /^[0-4]$/.test(saved)) solved = Number(saved);
+      } catch (_) {}
+
+      function saveProgress() {
+        try { localStorage.setItem(storageKey, String(solved)); } catch (_) {}
+      }
+
+      function render(focusHeading = false) {
+        const complete = solved === riddles.length;
+        const confirming = showConfirmation || complete;
+        $("progress-label").textContent = complete ? "Alle vier Rätsel gelöst!" : showConfirmation ? "Ziffer " + solved + " von 4 gefunden" : "Rätsel " + (solved + 1) + " von 4";
+        $("reset").hidden = solved === 0;
+        slots.forEach((slot, index) => {
+          const known = index < solved;
+          slot.classList.toggle("solved", known);
+          slot.classList.toggle("current", index === solved && !confirming);
+          slot.textContent = known ? riddles[index].answer : "–";
+          slot.setAttribute("aria-label", "Ziffer " + (index + 1) + ": " + (known ? riddles[index].answer : "unbekannt"));
+        });
+        $("riddle").hidden = confirming;
+        $("success").hidden = !confirming;
+        document.querySelector(".footer-note").hidden = complete;
+
+        if (confirming) {
+          $("success-title").textContent = complete ? "Ihr habt den Code geknackt!" : "Richtig gelöst!";
+          $("success-text").textContent = complete
+            ? "Stellt diese vier Ziffern in genau dieser Reihenfolge am Weihnachtsbaum ein. Öffnet ihn – und entdeckt, was sich darin verbirgt!"
+            : "Die " + solved + ". Ziffer ist " + riddles[solved - 1].answer + ". Sie steht jetzt in eurem Zahlencode.";
+          $("final-code").hidden = !complete;
+          $("final-code").textContent = complete ? riddles.map(r => r.answer).join(" ") : "";
+          $("next-button").hidden = complete;
+          if (focusHeading) $("success-title").focus();
+        } else {
+          const riddle = riddles[solved];
+          $("riddle-title").textContent = riddle.title;
+          $("riddle-text").textContent = riddle.question;
+          $("hint").textContent = riddle.hint;
+          $("hint").hidden = true;
+          $("hint-button").setAttribute("aria-expanded", "false");
+          $("hint-label").textContent = "Tipp anzeigen";
+          $("answer").value = "";
+          $("answer").removeAttribute("aria-invalid");
+          $("feedback").textContent = "";
+          if (focusHeading) $("riddle-title").focus();
+        }
+      }
+
+      $("answer").addEventListener("input", () => {
+        $("answer").value = $("answer").value.replace(/[^0-9]/g, "").slice(0, 1);
+        $("answer").removeAttribute("aria-invalid");
+        $("feedback").textContent = "";
+      });
+
+      $("answer-form").addEventListener("submit", event => {
+        event.preventDefault();
+        if (solved >= riddles.length || showConfirmation) return;
+        const value = $("answer").value.trim();
+        if (!/^[0-9]$/.test(value)) {
+          $("feedback").textContent = "Gebt bitte eine Ziffer von 0 bis 9 ein.";
+          $("answer").setAttribute("aria-invalid", "true");
+          $("answer").focus();
+          return;
+        }
+        if (value !== riddles[solved].answer) {
+          $("feedback").textContent = "Noch nicht ganz richtig. Versucht es noch einmal!";
+          $("answer").setAttribute("aria-invalid", "true");
+          $("answer").focus();
+          $("answer").select();
+          return;
+        }
+        solved++;
+        showConfirmation = solved < riddles.length;
+        saveProgress();
+        render(true);
+      });
+
+      $("hint-button").addEventListener("click", () => {
+        $("hint").hidden = !$("hint").hidden;
+        $("hint-button").setAttribute("aria-expanded", String(!$("hint").hidden));
+        $("hint-label").textContent = $("hint").hidden ? "Tipp anzeigen" : "Tipp ausblenden";
+      });
+
+      $("next-button").addEventListener("click", () => {
+        showConfirmation = false;
+        render(true);
+      });
+
+      $("reset").addEventListener("click", () => {
+        if (!window.confirm("Möchtet ihr alle Ziffern löschen und von vorne beginnen?")) return;
+        solved = 0;
+        showConfirmation = false;
+        saveProgress();
+        render(true);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
